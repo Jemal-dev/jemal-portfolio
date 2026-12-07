@@ -3111,45 +3111,17 @@ body {
 }
 
 
-/* =====================================================
-   PORTFOLIO SECTION VISIBILITY
-===================================================== */
+/* Keep every portfolio section in the normal document flow. */
+.main-content > section[id] {
+    scroll-margin-top: 90px;
+}
 
-/* Hide all sections by default */
-
-.main-content > section {
+.main-content.single-section-view > section[id]:not(.active-section) {
     display: none !important;
 }
 
-
-/* HOME: Show all portfolio sections */
-
-.main-content.show-all-sections > section {
-    display: block !important;
-
-    visibility: visible !important;
-    opacity: 1 !important;
-
-    transform: none !important;
-}
-
-
-/* Preserve Home's desktop Flexbox layout */
-
-.main-content.show-all-sections > #home {
-    display: flex !important;
-}
-
-
-/* OTHER NAVIGATION: Show only selected section */
-
-.main-content > section.active-section {
-    display: block !important;
-
-    visibility: visible !important;
-    opacity: 1 !important;
-
-    transform: none !important;
+.main-content.single-section-view > #home.home:not(.active-section) {
+    display: none !important;
 }
 
 
@@ -3784,7 +3756,3 @@ body {
     }
 }
 
-/* Keep the Home hero hidden when section navigation selects another page. */
-.main-content > #home.home[hidden] {
-    display: none !important;
-}

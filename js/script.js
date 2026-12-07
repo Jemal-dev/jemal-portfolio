@@ -256,16 +256,6 @@ if (
     );
 }
 /* =====================================================
-   ABOUT SECTION REFERENCE
-===================================================== */
-
-const aboutSection =
-    document.getElementById("about");
-
-
-
-
-/* =====================================================
    CLOSE MENU WHEN CLICKING OUTSIDE
 ===================================================== */
 
@@ -416,17 +406,42 @@ if (
    PORTFOLIO SECTION NAVIGATION
 ===================================================== */
 
-const allSections = document.querySelectorAll(
-    ".main-content section[id]"
-);
-
 const mainContent = document.querySelector(".main-content");
 
 const navLogo = document.querySelector(".nav-logo");
+const aboutSection = document.getElementById("about");
+
+
+function updateActiveNavigation() {
+
+    const scrollMarker = window.innerHeight * 0.35;
+    let activeSectionId = "home";
+
+    navLinks.forEach(function (link) {
+        const sectionId = link.getAttribute("href").slice(1);
+        const section = document.getElementById(sectionId);
+
+        if (
+            section &&
+            section.getClientRects().length > 0 &&
+            section.getBoundingClientRect().top <= scrollMarker
+        ) {
+            activeSectionId = sectionId;
+        }
+    });
+
+    navLinks.forEach(function (link) {
+        link.classList.toggle(
+            "active",
+            link.getAttribute("href") === "#" + activeSectionId
+        );
+    });
+
+}
 
 
 /* =====================================================
-   SHOW ALL OR SELECTED SECTION
+   SCROLL TO THE SELECTED SECTION
 ===================================================== */
 
 function showSection(sectionId, updateAddress = true) {
@@ -445,90 +460,52 @@ function showSection(sectionId, updateAddress = true) {
         return;
     }
 
-    const isHome = sectionId === "home";
-    // On mobile, Home is a single selected section like the other links.
-    // Keep the existing all-sections Home view on desktop.
-    const showAllSections =
-        isHome && window.innerWidth > 768;
-
-
-    // Home displays everything.
-    // Other navigation links display one section.
+    selectedSection.classList.add("show");
 
     mainContent.classList.toggle(
-        "show-all-sections",
-        showAllSections
+        "single-section-view",
+        sectionId !== "home"
     );
 
-allSections.forEach(function (section) {
-
-    const isVisible =
-        showAllSections || section === selectedSection;
-
-    // Hide every section except the selected one.
-    // Home displays all sections.
-    section.hidden = !isVisible;
-
-    section.classList.toggle(
-        "active-section",
-        !showAllSections && section === selectedSection
-    );
-
-    if (isVisible) {
-        section.classList.add("show");
-    }
-
-});
-
-
-    // Update active navigation link
-
-    navLinks.forEach(function (link) {
-
-        const href = link.getAttribute("href");
-
-        link.classList.toggle(
-            "active",
-            href === "#" + sectionId
-        );
-
+    mainContent.querySelectorAll("section[id].active-section").forEach(function (section) {
+        section.classList.remove("active-section");
     });
 
-
-    // About profile image
+    if (sectionId !== "home") {
+        selectedSection.classList.add("active-section");
+    }
 
     if (aboutSection) {
-
         aboutSection.classList.toggle(
             "show-about-photo",
             sectionId === "about"
         );
-
     }
 
-
-    // Update browser URL
+    navLinks.forEach(function (link) {
+        link.classList.toggle(
+            "active",
+            link.getAttribute("href") === "#" + sectionId
+        );
+    });
 
     if (
         updateAddress &&
         window.location.hash !== "#" + sectionId
     ) {
-
         history.pushState(
             { sectionId: sectionId },
             "",
             "#" + sectionId
         );
-
     }
 
-
-    // Return to the top
-
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
+    selectedSection.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
     });
+
+    updateActiveNavigation();
 
 }
 
@@ -567,6 +544,17 @@ navLinks.forEach(function (link) {
 
     });
 
+});
+
+window.addEventListener("scroll", updateActiveNavigation, {
+    passive: true
+});
+
+document.querySelectorAll(".back-to-top").forEach(function (link) {
+    link.addEventListener("click", function (event) {
+        event.preventDefault();
+        showSection("home");
+    });
 });
 
 
@@ -657,6 +645,7 @@ function initializePortfolio() {
 
     }
 
+    updateActiveNavigation();
     updateMenuIcon();
 
 }

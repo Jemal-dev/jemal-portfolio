@@ -426,14 +426,6 @@ section[id] {
 }
 
 
-/* Show Home as Flexbox when Home is selected */
-
-.main-content.show-all-sections > #home,
-.main-content > #home.active-section {
-    display: flex !important;
-}
-
-
 /* =====================================================
    5. LEFT SIDE - HOME TEXT
 ===================================================== */
