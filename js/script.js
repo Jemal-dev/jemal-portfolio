@@ -403,270 +403,57 @@ if (
 }
 
 /* =====================================================
-   PORTFOLIO SECTION NAVIGATION
+   MULTI-PAGE NAVIGATION STATE
 ===================================================== */
-
-const mainContent = document.querySelector(".main-content");
-
-const navLogo = document.querySelector(".nav-logo");
-const aboutSection = document.getElementById("about");
-
 
 function updateActiveNavigation() {
 
-    const scrollMarker = window.innerHeight * 0.35;
-    let activeSectionId = "home";
+    const currentPage =
+        window.location.pathname.split("/").pop().toLowerCase() || "home.html";
 
-    navLinks.forEach(function (link) {
-        const sectionId = link.getAttribute("href").slice(1);
-        const section = document.getElementById(sectionId);
+    if (currentPage === "home.html") {
+        const scrollMarker = window.innerHeight * 0.35;
+        let activeSectionId = "home";
 
-        if (
-            section &&
-            section.getClientRects().length > 0 &&
-            section.getBoundingClientRect().top <= scrollMarker
-        ) {
-            activeSectionId = sectionId;
-        }
-    });
+        navLinks.forEach(function (link) {
+            const href = link.getAttribute("href") || "";
+            if (!href.startsWith("#")) return;
 
-    navLinks.forEach(function (link) {
-        link.classList.toggle(
-            "active",
-            link.getAttribute("href") === "#" + activeSectionId
-        );
-    });
+            const section = document.getElementById(href.slice(1));
+            if (
+                section &&
+                section.getClientRects().length > 0 &&
+                section.getBoundingClientRect().top <= scrollMarker
+            ) {
+                activeSectionId = href.slice(1);
+            }
+        });
 
-}
+        navLinks.forEach(function (link) {
+            link.classList.toggle(
+                "active",
+                link.getAttribute("href") === "#" + activeSectionId
+            );
+        });
 
-
-/* =====================================================
-   SCROLL TO THE SELECTED SECTION
-===================================================== */
-
-function showSection(sectionId, updateAddress = true) {
-
-    const selectedSection =
-        document.getElementById(sectionId);
-
-    // Make sure the selected section belongs to main content
-    if (
-        !mainContent ||
-        !selectedSection ||
-        !mainContent.contains(selectedSection) ||
-        !selectedSection.matches("section[id]")
-    ) {
-        console.error("Portfolio section not found:", sectionId);
         return;
     }
 
-    selectedSection.classList.add("show");
-
-    mainContent.classList.toggle(
-        "single-section-view",
-        sectionId !== "home"
-    );
-
-    mainContent.querySelectorAll("section[id].active-section").forEach(function (section) {
-        section.classList.remove("active-section");
-    });
-
-    if (sectionId !== "home") {
-        selectedSection.classList.add("active-section");
-    }
-
-    if (aboutSection) {
-        aboutSection.classList.toggle(
-            "show-about-photo",
-            sectionId === "about"
-        );
-    }
-
     navLinks.forEach(function (link) {
+        const destination =
+            (link.getAttribute("href") || "").split(/[?#]/)[0].toLowerCase();
+
         link.classList.toggle(
             "active",
-            link.getAttribute("href") === "#" + sectionId
+            destination === currentPage
         );
     });
-
-    if (
-        updateAddress &&
-        window.location.hash !== "#" + sectionId
-    ) {
-        history.pushState(
-            { sectionId: sectionId },
-            "",
-            "#" + sectionId
-        );
-    }
-
-    selectedSection.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-    });
-
-    updateActiveNavigation();
 
 }
 
-
-/* =====================================================
-   NAVIGATION CLICK EVENTS
-===================================================== */
-
-navLinks.forEach(function (link) {
-
-    link.addEventListener("click", function (event) {
-
-        const href = link.getAttribute("href");
-
-        if (!href || !href.startsWith("#")) {
-            return;
-        }
-
-        const sectionId = href.substring(1);
-
-        const targetSection =
-            document.getElementById(sectionId);
-
-        if (
-            !targetSection ||
-            !mainContent.contains(targetSection)
-        ) {
-            return;
-        }
-
-        event.preventDefault();
-
-        showSection(sectionId);
-
-        closeMobileMenu();
-
-    });
-
-});
 
 window.addEventListener("scroll", updateActiveNavigation, {
     passive: true
 });
 
-document.querySelectorAll(".back-to-top").forEach(function (link) {
-    link.addEventListener("click", function (event) {
-        event.preventDefault();
-        showSection("home");
-    });
-});
-
-
-/* =====================================================
-   WORKFLOW BUTTON - OPEN CONTACT SECTION
-===================================================== */
-
-document.querySelectorAll(".workflow-floating-cta").forEach(function (button) {
-
-    button.addEventListener("click", function (event) {
-
-        event.preventDefault();
-
-        showSection("thanks");
-
-    });
-
-});
-
-
-/* =====================================================
-   LOGO - SHOW COMPLETE PORTFOLIO
-===================================================== */
-
-if (navLogo) {
-
-    navLogo.addEventListener("click", function (event) {
-
-        event.preventDefault();
-
-        showSection("home");
-
-    });
-
-}
-
-
-/* =====================================================
-   BROWSER BACK AND FORWARD
-===================================================== */
-
-window.addEventListener("popstate", function () {
-
-    const sectionId =
-        window.location.hash.substring(1) || "home";
-
-    const targetSection =
-        document.getElementById(sectionId);
-
-    if (
-        targetSection &&
-        mainContent.contains(targetSection)
-    ) {
-
-        showSection(sectionId, false);
-
-    } else {
-
-        showSection("home", false);
-
-    }
-
-});
-
-
-/* =====================================================
-   INITIALIZE PORTFOLIO
-===================================================== */
-
-function initializePortfolio() {
-
-    const initialSection =
-        window.location.hash.substring(1) || "home";
-
-    const targetSection =
-        document.getElementById(initialSection);
-
-    if (
-        targetSection &&
-        mainContent.contains(targetSection)
-    ) {
-
-        showSection(initialSection, false);
-
-    } else {
-
-        showSection("home", false);
-
-    }
-
-    updateActiveNavigation();
-    updateMenuIcon();
-
-}
-
-
-if (document.readyState === "loading") {
-
-    document.addEventListener(
-        "DOMContentLoaded",
-        initializePortfolio
-    );
-
-} else {
-
-    initializePortfolio();
-
-}
-
-
-/* =====================================================
-   INITIALIZE MENU STATE
-===================================================== */
-
-updateMenuIcon();
+updateActiveNavigation();
