@@ -1,10 +1,4 @@
 /* =====================================================
-   JEMAL SEID PORTFOLIO
-   JAVASCRIPT
-===================================================== */
-
-
-/* =====================================================
    TYPING ANIMATION
 ===================================================== */
 
@@ -452,6 +446,10 @@ function showSection(sectionId, updateAddress = true) {
     }
 
     const isHome = sectionId === "home";
+    // On mobile, Home is a single selected section like the other links.
+    // Keep the existing all-sections Home view on desktop.
+    const showAllSections =
+        isHome && window.innerWidth > 768;
 
 
     // Home displays everything.
@@ -459,13 +457,13 @@ function showSection(sectionId, updateAddress = true) {
 
     mainContent.classList.toggle(
         "show-all-sections",
-        isHome
+        showAllSections
     );
 
 allSections.forEach(function (section) {
 
     const isVisible =
-        isHome || section === selectedSection;
+        showAllSections || section === selectedSection;
 
     // Hide every section except the selected one.
     // Home displays all sections.
@@ -473,7 +471,7 @@ allSections.forEach(function (section) {
 
     section.classList.toggle(
         "active-section",
-        !isHome && section === selectedSection
+        !showAllSections && section === selectedSection
     );
 
     if (isVisible) {

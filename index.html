@@ -267,7 +267,7 @@
     <div class="about-container">
 
         <!-- About Profile Image -->
-        <div class="about-photo">
+        <div class="about-photo home-photo-ring">
             <img
                 src="assets/images/profile.jpg"
                 alt="Jemal Seid - Software Developer"
@@ -1953,7 +1953,8 @@
 
             <h2 id="contact-title">
                 <i class="fa-solid fa-message contact-heading-icon"></i>
-                Get in <span>Touch</span>
+                <span class="contact-title-primary">Get in</span>
+                <span class="contact-title-accent">Touch</span>
             </h2>
 
             <p class="contact-subtitle">
@@ -1982,7 +1983,6 @@
             <div class="contact-form-card">
 
                 <h3 class="contact-form-title">
-                    <i class="fa-regular fa-paper-plane"></i>
                     Send a Message
                 </h3>
 
@@ -2003,13 +2003,11 @@
                             CONTACT DETAILS
                         </h4>
 
-                        <div class="contact-field-grid">
+                        <div class="contact-field-grid contact-details-grid">
 
                             <div class="form-group">
 
-                                <label for="contact-name">
-                                    Your Name
-                                </label>
+                                <label for="contact-name">Name</label>
 
                                 <input
                                     type="text"
@@ -2025,9 +2023,7 @@
 
                             <div class="form-group">
 
-                                <label for="contact-email">
-                                    Your Email
-                                </label>
+                                <label for="contact-email">Email</label>
 
                                 <input
                                     type="email"
@@ -2043,15 +2039,13 @@
 
                             <div class="form-group full-width">
 
-                                <label for="contact-message">
-                                    Your Message
-                                </label>
+                                <label for="contact-message">Message</label>
 
                                 <textarea
                                     id="contact-message"
                                     name="Message"
                                     rows="4"
-                                    placeholder="Tell me about your project or idea..."
+                                    placeholder="Your Message..."
                                     required
                                 ></textarea>
 
@@ -2071,7 +2065,7 @@
                             PROJECT SCOPE
                         </h4>
 
-                        <div class="contact-field-grid">
+                        <div class="contact-field-grid project-scope-grid">
 
                             <div class="form-group">
 
@@ -2134,7 +2128,7 @@
                                 >
 
                                     <option value="" selected>
-                                        Select your budget
+                                        Select budget range
                                     </option>
 
                                     <option value="Not decided">
@@ -2155,6 +2149,42 @@
 
                                     <option value="Discuss">
                                         Let's discuss
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="project-timeline">
+                                    Project Timeline
+                                </label>
+
+                                <select
+                                    id="project-timeline"
+                                    name="Project Timeline"
+                                >
+
+                                    <option value="" selected>
+                                        Select timeline
+                                    </option>
+
+                                    <option value="Urgent">
+                                        As soon as possible
+                                    </option>
+
+                                    <option value="1-2 weeks">
+                                        Within 1–2 weeks
+                                    </option>
+
+                                    <option value="1 month">
+                                        Within a month
+                                    </option>
+
+                                    <option value="Flexible">
+                                        Flexible
                                     </option>
 
                                 </select>
@@ -2246,12 +2276,6 @@
 
                 <div class="social-content">
 
-                    <div class="social-heading-icon">
-                        <i class="fa-solid fa-comments"></i>
-                    </div>
-
-                    <h3>Let's Connect</h3>
-
                     <p>
                         You can also reach me through my social
                         platforms or direct contact below.
@@ -2274,6 +2298,24 @@
                             title="Telegram"
                         >
                             <i class="fa-brands fa-telegram"></i>
+                        </a>
+
+                        <a
+                            href="mailto:jemal2415@gmail.com"
+                            class="social-icon email-icon"
+                            aria-label="Email me"
+                            title="Email"
+                        >
+                            <i class="fa-solid fa-envelope"></i>
+                        </a>
+
+                        <a
+                            href="tel:+251926147552"
+                            class="social-icon phone-icon"
+                            aria-label="Call me"
+                            title="Phone"
+                        >
+                            <i class="fa-solid fa-phone"></i>
                         </a>
 
 
@@ -2321,38 +2363,6 @@
 
                     </div>
 
-
-                    <!-- DIRECT CONTACT DETAILS -->
-
-                    <div class="direct-contact-details">
-
-                        <a href="mailto:jemal2415@gmail.com">
-
-                            <i class="fa-solid fa-envelope"></i>
-
-                            <span>jemal2415@gmail.com</span>
-
-                        </a>
-
-
-                        <a href="tel:+251926147552">
-
-                            <i class="fa-solid fa-phone"></i>
-
-                            <span>+251 926 147 552</span>
-
-                        </a>
-
-                    </div>
-
-
-                    <div class="social-availability">
-
-                        <span class="availability-dot"></span>
-
-                        Available for collaboration
-
-                    </div>
 
                 </div>
 

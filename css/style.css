@@ -1,8 +1,4 @@
 /* =====================================================
-JEMAL SEID PORTFOLIO
-===================================================== */
-
-/* =====================================================
 RESET
 ===================================================== */
 
@@ -3682,7 +3678,7 @@ body {
         margin: 0 auto 28px !important;
     }
 
-    #home .home-photo-ring {
+    .home-photo-ring {
         width: 180px !important;
         height: 180px !important;
         min-width: 180px;
@@ -3698,7 +3694,7 @@ body {
         overflow: hidden;
     }
 
-    #home .home-photo-ring img {
+    .home-photo-ring img {
         width: 100% !important;
         height: 100% !important;
         max-width: none !important;
@@ -3747,4 +3743,48 @@ body {
     #home .home-actions {
         justify-content: center !important;
     }
+
+    #home .home-actions {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: center;
+        column-gap: 10px;
+        row-gap: 12px;
+        width: 100%;
+    }
+
+    #home .home-actions .primary-button {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    #home .home-actions .secondary-button {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    #home .home-actions .home-button {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        min-height: 49px;
+        padding: 0 6px;
+        font-size: clamp(10px, 3.4vw, 12px);
+        white-space: nowrap;
+    }
+
+    #home .home-actions .resume-button {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        justify-self: center;
+        width: fit-content;
+        max-width: 100%;
+        margin-right: 0;
+        padding: 0 22px;
+    }
+}
+
+/* Keep the Home hero hidden when section navigation selects another page. */
+.main-content > #home.home[hidden] {
+    display: none !important;
 }

@@ -1,15 +1,9 @@
 /* =====================================================
-   JEMAL SEID PORTFOLIO
-   CONTACT SECTION
-===================================================== */
-
-
-/* =====================================================
    GENERAL CONTACT SECTION
 ===================================================== */
 
 .contact-section {
-    background: #0a0f1a;
+    background: #0b1220;
 
     color: #ffffff;
 
@@ -67,17 +61,22 @@
 
 
 .contact-heading-icon {
-    color: #3b82f6;
+    color: #22d3ee;
 
     font-size: 36px;
 }
 
 
-.contact-header h2 span {
+.contact-header h2 .contact-title-primary {
+    color: #22d3ee;
+}
+
+
+.contact-header h2 .contact-title-accent {
     background: linear-gradient(
         90deg,
         #ec4899,
-        #f97316
+        #ec4899
     );
 
     -webkit-background-clip: text;
@@ -95,7 +94,7 @@
 .contact-subtitle {
     color: #a8b3c7;
 
-    font-size: 15px;
+    font-size: clamp(15px, 1.4vw, 20px);
 
     line-height: 1.9;
 
@@ -159,11 +158,11 @@
 .contact-layout {
     display: grid;
 
-    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
 
-    gap: 28px;
+    gap: 45px;
 
-    align-items: stretch;
+    align-items: start;
 }
 
 
@@ -174,24 +173,16 @@
 .contact-form-card {
     position: relative;
 
-    background:
-        radial-gradient(
-            circle at 100% 0%,
-            rgba(168, 85, 247, 0.17),
-            transparent 38%
-        ),
+    background: linear-gradient(
+        115deg,
+        #172f54 0%,
+        #1c6472 52%,
+        #422c48 100%
+    );
 
-        radial-gradient(
-            circle at 0% 100%,
-            rgba(34, 211, 238, 0.13),
-            transparent 35%
-        ),
+    border: 1px solid rgba(59, 130, 246, 0.16);
 
-        #0d1526;
-
-    border: 1px solid rgba(255, 255, 255, 0.1);
-
-    border-radius: 16px;
+    border-radius: 24px;
 
     padding: 30px;
 
@@ -226,11 +217,15 @@
 ===================================================== */
 
 .contact-form-box {
-    background: rgba(13, 21, 38, 0.8);
+    background: linear-gradient(
+        110deg,
+        rgba(18, 48, 73, 0.97),
+        rgba(36, 35, 57, 0.98)
+    );
 
-    border: 1px solid rgba(255, 255, 255, 0.055);
+    border: 1px solid rgba(59, 130, 246, 0.32);
 
-    border-radius: 12px;
+    border-radius: 14px;
 
     padding: 20px;
 
@@ -261,6 +256,13 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
 
     gap: 18px;
+}
+
+
+.contact-details-grid,
+.project-scope-grid {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 10px;
 }
 
 
@@ -300,11 +302,11 @@
 
     color: #ffffff;
 
-    background: #0a0f1a;
+    background: #111827;
 
-    border: 1px solid rgba(148, 163, 184, 0.25);
+    border: 1px solid rgba(37, 99, 235, 0.65);
 
-    border-radius: 6px;
+    border-radius: 8px;
 
     padding: 12px 14px;
 
@@ -508,7 +510,7 @@
 .social-content {
     width: 100%;
 
-    max-width: 350px;
+    max-width: 450px;
 }
 
 
@@ -651,6 +653,16 @@
 }
 
 
+.email-icon {
+    color: #38bdf8;
+}
+
+
+.phone-icon {
+    color: #22c55e;
+}
+
+
 /* =====================================================
    DIRECT CONTACT DETAILS
 ===================================================== */
@@ -771,6 +783,14 @@
     }
 
 
+    /* Let the contact form fill the phone width like the reference. */
+    .contact-layout {
+        width: calc(100% + 10%);
+        margin-left: -5%;
+        padding: 0 5px;
+    }
+
+
     .contact-header h2 {
         font-size: 34px;
 
@@ -796,19 +816,36 @@
 
 
     .contact-form-card {
-        padding: 18px;
+        padding: 30px;
 
-        border-radius: 12px;
+        border-radius: 24px;
     }
 
 
     .contact-form-title {
-        font-size: 20px;
+        font-size: 22px;
     }
 
 
     .contact-form-box {
-        padding: 16px;
+        padding: 18px;
+    }
+
+
+    .form-box-title {
+        font-size: 13px;
+    }
+
+
+    .form-group label {
+        font-size: 15px;
+    }
+
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+        font-size: 15px;
     }
 
 
@@ -869,12 +906,12 @@
 
 
     .contact-form-card {
-        padding: 13px;
+        padding: 24px;
     }
 
 
     .contact-form-box {
-        padding: 13px;
+        padding: 16px;
     }
 
 

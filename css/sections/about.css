@@ -1,6 +1,5 @@
 
 /* =====================================================
-   JEMAL SEID PORTFOLIO
    ABOUT SECTION
    Reference-inspired developer design
 ===================================================== */
@@ -260,10 +259,6 @@
         gap: 45px;
     }
 
-    .about-section .about-photo {
-        width: min(75vw, 350px);
-    }
-
     .about-section .about-content {
         width: 100%;
     }
@@ -282,10 +277,6 @@
 
     .about-section .about-container {
         gap: 35px;
-    }
-
-    .about-section .about-photo {
-        width: min(75vw, 270px);
     }
 
     .about-section .section-title {
@@ -363,14 +354,17 @@
 
 .about-section .about-photo {
     display: none;
-    width: 100%;
-    max-width: 300px;
+    width: min(100%, 440px);
     aspect-ratio: 1 / 1;
     padding: 8px;
     margin: 0 auto;
     border-radius: 75%;
-    background: rgba(57, 133, 255, 0.08);
+    background: linear-gradient(135deg, #3985ff, #3985ff);
     box-shadow: 0 0 55px rgba(57, 133, 255, 0.14);
+    position: relative;
+    z-index: 2;
+    animation: none !important;
+    transform: none !important;
 }
 
 .about-section .about-photo img {
@@ -381,6 +375,13 @@
     object-position: center 15%;
     border: 8px solid #3985ff;
     border-radius: 50%;
+}
+
+/* Match Home's responsive ring width on tablets. */
+@media (max-width: 1023px) {
+    .about-section .about-photo {
+        width: min(75vw, 350px);
+    }
 }
 
 /* Show the image when About is clicked */
@@ -407,9 +408,6 @@
         gap: 30px;
     }
 
-    .about-section .about-photo {
-        max-width: 220px;
-    }
 }
 
 
